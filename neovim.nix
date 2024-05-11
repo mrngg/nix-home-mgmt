@@ -35,10 +35,10 @@
         p.tree-sitter-swift
         p.tree-sitter-bash
         p.tree-sitter-rust
-				p.tree-sitter-go
+        p.tree-sitter-go
         p.tree-sitter-python
-				p.tree-sitter-javascript
-				p.tree-sitter-typescript
+        p.tree-sitter-javascript
+        p.tree-sitter-typescript
         p.tree-sitter-nix
         p.tree-sitter-lua
         p.tree-sitter-vim

@@ -3,13 +3,13 @@
 let
   basic = with pkgs; [
     coreutils
-		curl
+    curl
     findutils
     gnutar
-		httpie
+    httpie
     tree
     unzip
-		xz
+    xz
     zip
     zstd
   ];
@@ -33,7 +33,7 @@ let
     xsv
   ];
 
-	esTools = with pkgs; [
+  esTools = with pkgs; [
     deno 
   ];
 
@@ -60,7 +60,7 @@ let
   
   securityTools = with pkgs; [
     certstrap
-		cyberchef
+    cyberchef
     openssl
     openssh
     gnupg
@@ -68,7 +68,7 @@ let
   ];
 
   shells = with pkgs; [
-	  bash
+    bash
     zsh
     tmux
     zellij
@@ -80,7 +80,7 @@ in
   ++ gitTools
   ++ darwinTools
   ++ editorTools
-	++ esTools
+  ++ esTools
   ++ networkTools
   ++ nixTools
   ++ rustTools
