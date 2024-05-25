@@ -7,7 +7,7 @@
     lua-language-server
     xclip
   ];
-  
+
   extraLuaConfig = ''
     ${builtins.readFile ./nvim/options.lua}
   '';
@@ -25,8 +25,8 @@
       type = "lua";
       config = "${builtins.readFile ./nvim/plugins/lualine.lua}";
     }
-    
-    # Treesitter 
+
+    # Treesitter
     {
       plugin = (nvim-treesitter.withPlugins (p: [
         p.tree-sitter-c
@@ -49,14 +49,14 @@
       config = "${builtins.readFile ./nvim/plugins/treesitter.lua}";
     }
 
-    # NvimTree 
+    # NvimTree
     {
       plugin = nvim-tree-lua;
       type = "lua";
       config = "${builtins.readFile ./nvim/plugins/nvim-tree.lua}";
     }
 
-    # Telescope 
+    # Telescope
     {
       plugin = telescope-nvim;
       type = "lua";

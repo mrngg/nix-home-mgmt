@@ -55,7 +55,7 @@
       format = "[$user]($style) ";
     };
     time = {
-      disabled = false; 
+      disabled = false;
       use_12hr = false;
       format = "($time) ($style)";
     };

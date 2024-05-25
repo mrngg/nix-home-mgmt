@@ -21,5 +21,5 @@
 
     pull.rebase = "false";
   };
-} 
+}
 

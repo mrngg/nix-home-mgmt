@@ -18,6 +18,10 @@ vim.o.signcolumn = 'yes'
 
 vim.o.tabstop = 2
 vim.o.shiftwidth = 2
+vim.o.expandtab = true
+vim.o.autoident = true
+
+vim.o.listchars = 'eol:¬,tab:>␣,space:·,trail:~,extends:>,precedes:<'
 
 vim.o.updatetime = 300
 

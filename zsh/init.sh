@@ -1,5 +1,8 @@
 # init.sh
 
+# zsh
+setopt interactivecomments
+
 # Homebrew
 eval "$(${HOME}/.homebrew/bin/brew shellenv)"
 export HOMEBREW_NO_ANALYTICS=1

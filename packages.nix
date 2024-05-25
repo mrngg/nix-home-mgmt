@@ -29,8 +29,8 @@ let
 
   editorTools = with pkgs; [
     jq
-    yq-go
     xsv
+    yq-go
   ];
 
   esTools = with pkgs; [
@@ -57,7 +57,7 @@ let
   rustTools = with pkgs; [
     rustup
   ];
-  
+
   securityTools = with pkgs; [
     certstrap
     cyberchef
