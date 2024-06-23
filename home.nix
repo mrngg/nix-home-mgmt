@@ -11,7 +11,7 @@
   home = {
     username = "mrng";
     homeDirectory = "/Users/mrng";
-    stateVersion = "23.11";
+    stateVersion = "24.05";
     packages = import ./packages.nix { inherit pkgs; };
     file = {};
     sessionVariables = {
