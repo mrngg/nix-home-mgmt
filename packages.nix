@@ -14,7 +14,7 @@ let
     zstd
   ];
 
-  basic_hyped = with pkgs; [
+  basicHyped = with pkgs; [
     bat
     eza
     fd
@@ -44,6 +44,7 @@ let
 
   networkTools = with pkgs; [
     dig
+    dnsmasq
     nmap
     tshark
   ];
@@ -65,6 +66,7 @@ let
     openssh
     gnupg
     pinentry_mac
+    vulnix
   ];
 
   shells = with pkgs; [
@@ -76,7 +78,7 @@ let
 
 in
   basic
-  ++ basic_hyped
+  ++ basicHyped
   ++ gitTools
   ++ darwinTools
   ++ editorTools
