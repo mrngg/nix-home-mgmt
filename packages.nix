@@ -3,10 +3,8 @@
 let
   basic = with pkgs; [
     coreutils
-    curl
     findutils
     gnutar
-    httpie
     tree
     unzip
     xz
@@ -37,15 +35,25 @@ let
     deno 
   ];
 
-  gitTools = (with pkgs; [
+  gitTools = with pkgs; [
     difftastic
     git-crypt
-  ] ++ (with gitAndTools; [ diff-so-fancy git-codeowners gitflow ]));
+  ];
+
+  hcTools = with pkgs; [
+    packer
+  ];
+
+  httpTools = with pkgs; [
+    curl
+    httpie
+  ];
 
   networkTools = with pkgs; [
     dig
     dnsmasq
     nmap
+    rustscan
     tshark
   ];
 
@@ -60,8 +68,6 @@ let
   ];
 
   securityTools = with pkgs; [
-    certstrap
-    cyberchef
     openssl
     openssh
     gnupg
@@ -79,10 +85,12 @@ let
 in
   basic
   ++ basicHyped
-  ++ gitTools
   ++ darwinTools
   ++ editorTools
   ++ esTools
+  ++ gitTools
+  ++ hcTools
+  ++ httpTools
   ++ networkTools
   ++ nixTools
   ++ rustTools

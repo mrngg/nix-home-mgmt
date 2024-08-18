@@ -44,6 +44,7 @@
         p.tree-sitter-vim
         p.tree-sitter-json
         p.tree-sitter-yaml
+        p.tree-sitter-hcl
       ]));
       type = "lua";
       config = "${builtins.readFile ./nvim/plugins/treesitter.lua}";

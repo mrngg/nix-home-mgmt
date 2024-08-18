@@ -2,6 +2,7 @@
 
 {
   enable = true;
+  package = pkgs.gitMinimal;
   userName = "mrngg";
   userEmail = "23391588+mrngg@users.noreply.github.com";
 
@@ -20,6 +21,10 @@
     protocol.keybase.allow = "always";
 
     pull.rebase = "false";
+  };
+
+  difftastic = {
+    enable = true;
   };
 }
 
