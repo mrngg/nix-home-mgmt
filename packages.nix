@@ -60,7 +60,7 @@ let
 
   nixTools = with pkgs; [
     fh
-    nixfmt
+    nixfmt-classic
     nixpkgs-fmt
   ];
 

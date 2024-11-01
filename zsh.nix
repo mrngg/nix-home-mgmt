@@ -2,7 +2,7 @@
 
 {
   enable = true;
-  enableAutosuggestions = true;
+  autosuggestion.enable = true;
   enableCompletion = true;
   history.extended = true;
   dotDir = ".config/zsh";
