@@ -3,10 +3,7 @@
 {
   enable = true;
 
-  extraPackages = with pkgs; [
-    lua-language-server
-    xclip
-  ];
+  extraPackages = with pkgs; [ lua-language-server xclip ];
 
   extraLuaConfig = ''
     ${builtins.readFile ./nvim/options.lua}

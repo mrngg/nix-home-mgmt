@@ -9,10 +9,10 @@
   initExtra = (builtins.readFile ./zsh/init.sh);
   shellAliases = (import ./aliases.nix).shell;
   defaultKeymap = "emacs";
-  history =  {
+  history = {
     size = 10000;
     path = "${config.xdg.dataHome}/zsh/history";
   };
-  plugins = [];
+  plugins = [ ];
 }
 

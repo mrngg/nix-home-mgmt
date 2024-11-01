@@ -6,14 +6,10 @@
   userName = "mrngg";
   userEmail = "23391588+mrngg@users.noreply.github.com";
 
-  signing = {
-    key = "A1F366E5288FDE94";
-  };
+  signing = { key = "A1F366E5288FDE94"; };
 
   extraConfig = {
-    core = {
-      editor = "nvim";
-    };
+    core = { editor = "nvim"; };
     init.defaultBranch = "main";
 
     commit.gpgsign = "true";
@@ -23,8 +19,6 @@
     pull.rebase = "false";
   };
 
-  difftastic = {
-    enable = true;
-  };
+  difftastic = { enable = true; };
 }
 

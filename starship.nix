@@ -6,9 +6,7 @@
   package = pkgs.starship;
   settings = {
     add_newline = false;
-    right_format = lib.concatStrings [
-      "$time"
-    ];
+    right_format = lib.concatStrings [ "$time" ];
     battery = {
       full_symbol = "🔋 ";
       charging_symbol = "⚡️ ";

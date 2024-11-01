@@ -13,12 +13,14 @@
     homeDirectory = "/Users/mrng";
     stateVersion = "24.05";
     packages = import ./packages.nix { inherit pkgs; };
-    file = {};
-    sessionVariables = {
-      EDITOR = "nvim";
-    };
+    file = { };
+    sessionVariables = { EDITOR = "nvim"; };
   };
 
-  programs = import ./programs.nix { inherit config; inherit lib; inherit pkgs; };
+  programs = import ./programs.nix {
+    inherit config;
+    inherit lib;
+    inherit pkgs;
+  };
 }
 
