@@ -1,7 +1,14 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
-  home-manager = { enable = true; };
+  home-manager = {
+    enable = true;
+  };
 
   git = import ./git.nix { inherit pkgs; };
   neovim = import ./neovim.nix { inherit pkgs; };
@@ -14,4 +21,3 @@
     inherit pkgs;
   };
 }
-

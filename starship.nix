@@ -12,7 +12,9 @@
       charging_symbol = "⚡️ ";
       discharging_symbol = "💀 ";
     };
-    git_branch = { symbol = "🌱 "; };
+    git_branch = {
+      symbol = "🌱 ";
+    };
     git_commit = {
       commit_hash_length = 4;
       tag_symbol = "🔖 ";
@@ -59,4 +61,3 @@
     };
   };
 }
-

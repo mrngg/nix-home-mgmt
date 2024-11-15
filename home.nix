@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 {
   nixpkgs = {
@@ -14,7 +19,9 @@
     stateVersion = "24.05";
     packages = import ./packages.nix { inherit pkgs; };
     file = { };
-    sessionVariables = { EDITOR = "nvim"; };
+    sessionVariables = {
+      EDITOR = "nvim";
+    };
   };
 
   programs = import ./programs.nix {
@@ -23,4 +30,3 @@
     inherit pkgs;
   };
 }
-

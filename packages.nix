@@ -1,9 +1,24 @@
 { pkgs }:
 
 let
-  basic = with pkgs; [ coreutils findutils gawk gnutar tree unzip xz zip zstd ];
+  basic = with pkgs; [
+    coreutils
+    findutils
+    gawk
+    gnutar
+    tree
+    unzip
+    xz
+    zip
+    zstd
+  ];
 
-  basicHyped = with pkgs; [ bat eza fd ripgrep ];
+  basicHyped = with pkgs; [
+    bat
+    eza
+    fd
+    ripgrep
+  ];
 
   darwinTools = with pkgs.darwin.apple_sdk.frameworks; [
     CoreServices
@@ -11,27 +26,69 @@ let
     Security
   ];
 
-  editorTools = with pkgs; [ jq xsv yq-go ];
+  editorTools = with pkgs; [
+    jq
+    xsv
+    yq-go
+  ];
 
   esTools = with pkgs; [ deno ];
 
-  gitTools = with pkgs; [ difftastic git-crypt ];
+  gitTools = with pkgs; [
+    difftastic
+    git-crypt
+  ];
 
   hcTools = with pkgs; [ packer ];
 
-  httpTools = with pkgs; [ curl httpie ];
+  httpTools = with pkgs; [
+    curl
+    httpie
+  ];
 
-  networkTools = with pkgs; [ dig dnsmasq nmap rustscan tshark ];
+  networkTools = with pkgs; [
+    dig
+    dnsmasq
+    nmap
+    rustscan
+    tshark
+  ];
 
-  nixTools = with pkgs; [ fh nixfmt-classic ];
+  nixTools = with pkgs; [
+    fh
+    nixfmt-rfc-style
+  ];
 
   rustTools = with pkgs; [ rustup ];
 
-  securityTools = with pkgs; [ openssl openssh gnupg pinentry_mac vulnix ];
+  securityTools = with pkgs; [
+    age
+    openssl
+    openssh
+    gnupg
+    pinentry_mac
+    sops
+    vulnix
+  ];
 
-  shells = with pkgs; [ bash zsh tmux zellij ];
+  shells = with pkgs; [
+    bash
+    zsh
+    tmux
+    zellij
+  ];
 
-in basic ++ basicHyped ++ darwinTools ++ editorTools ++ esTools ++ gitTools
-++ hcTools ++ httpTools ++ networkTools ++ nixTools ++ rustTools
-++ securityTools ++ shells
-
+in
+basic
+++ basicHyped
+++ darwinTools
+++ editorTools
+++ esTools
+++ gitTools
+++ hcTools
+++ httpTools
+++ networkTools
+++ nixTools
+++ rustTools
+++ securityTools
+++ shells
