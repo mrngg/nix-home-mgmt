@@ -59,6 +59,10 @@ let
     nixfmt-rfc-style
   ];
 
+  pythonTools = with pkgs; [
+    uv
+  ];
+
   rustTools = with pkgs; [ rustup ];
 
   securityTools = with pkgs; [
@@ -89,6 +93,7 @@ basic
 ++ httpTools
 ++ networkTools
 ++ nixTools
+++ pythonTools
 ++ rustTools
 ++ securityTools
 ++ shells
