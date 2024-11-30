@@ -63,7 +63,10 @@ let
     uv
   ];
 
-  rustTools = with pkgs; [ rustup ];
+  rustTools = with pkgs; [
+    lldb
+    rustup
+  ];
 
   securityTools = with pkgs; [
     age

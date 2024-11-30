@@ -45,6 +45,7 @@
           p.tree-sitter-vim
           p.tree-sitter-json
           p.tree-sitter-yaml
+          p.tree-sitter-toml
           p.tree-sitter-hcl
         ])
       );
@@ -58,6 +59,12 @@
       type = "lua";
       config = "${builtins.readFile ./nvim/plugins/nvim-tree.lua}";
     }
+
+    # Debugger
+    nvim-dap
+
+    # Rust
+    rustaceanvim
 
     # Telescope
     {
