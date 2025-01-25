@@ -28,6 +28,7 @@ let
 
   editorTools = with pkgs; [
     jq
+    television
     xsv
     yq-go
   ];
@@ -70,6 +71,7 @@ let
 
   securityTools = with pkgs; [
     age
+    cfssl
     openssl
     openssh
     gnupg
