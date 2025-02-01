@@ -29,7 +29,6 @@ let
   editorTools = with pkgs; [
     jq
     television
-    xsv
     yq-go
   ];
 
