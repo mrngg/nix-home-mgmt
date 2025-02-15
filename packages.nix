@@ -20,10 +20,8 @@ let
     ripgrep
   ];
 
-  darwinTools = with pkgs.darwin.apple_sdk.frameworks; [
-    CoreServices
-    Foundation
-    Security
+  darwinTools = with pkgs; [
+    apple-sdk_15
   ];
 
   editorTools = with pkgs; [
