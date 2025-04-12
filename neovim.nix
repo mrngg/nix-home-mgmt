@@ -74,5 +74,8 @@
     }
     telescope-fzf-native-nvim
 
+    # which-key
+    which-key-nvim
+
   ];
 }

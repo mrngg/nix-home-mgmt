@@ -20,6 +20,10 @@ let
     ripgrep
   ];
 
+  cTools = with pkgs; [
+    zig
+  ];
+
   darwinTools = with pkgs; [
     apple-sdk_15
   ];
@@ -55,6 +59,7 @@ let
   nixTools = with pkgs; [
     fh
     nixfmt-rfc-style
+    nixfmt-tree
   ];
 
   pythonTools = with pkgs; [
@@ -80,7 +85,6 @@ let
   shells = with pkgs; [
     bash
     zsh
-    tmux
     zellij
   ];
 
