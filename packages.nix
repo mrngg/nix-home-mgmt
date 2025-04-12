@@ -31,6 +31,7 @@ let
   editorTools = with pkgs; [
     jq
     television
+    yazi
     yq-go
   ];
 
