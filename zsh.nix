@@ -6,7 +6,7 @@
   enableCompletion = true;
   history.extended = true;
   dotDir = ".config/zsh";
-  initExtra = (builtins.readFile ./zsh/init.sh);
+  initContent = (builtins.readFile ./zsh/init.sh);
   shellAliases = (import ./aliases.nix).shell;
   defaultKeymap = "emacs";
   history = {
