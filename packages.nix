@@ -42,11 +42,10 @@ let
     git-crypt
   ];
 
-  hcTools = with pkgs; [ packer ];
-
   httpTools = with pkgs; [
     curl
     httpie
+    wget
   ];
 
   networkTools = with pkgs; [
@@ -96,7 +95,6 @@ basic
 ++ editorTools
 ++ esTools
 ++ gitTools
-++ hcTools
 ++ httpTools
 ++ networkTools
 ++ nixTools

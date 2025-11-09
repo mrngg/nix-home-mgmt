@@ -3,14 +3,13 @@
 {
   enable = true;
   package = pkgs.gitMinimal;
-  userName = "mrngg";
-  userEmail = "23391588+mrngg@users.noreply.github.com";
 
-  signing = {
-    key = "A1F366E5288FDE94";
-  };
+  settings = {
+    user = {
+      name = "mrngg";
+      email = "23391588+mrngg@users.noreply.github.com";
+    };
 
-  extraConfig = {
     core = {
       editor = "nvim";
     };
@@ -23,7 +22,7 @@
     pull.rebase = "false";
   };
 
-  difftastic = {
-    enable = true;
+  signing = {
+    key = "A1F366E5288FDE94";
   };
 }

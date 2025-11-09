@@ -10,6 +10,7 @@
     enable = true;
   };
 
+  difftastic = import ./difftastic.nix { inherit pkgs; };
   git = import ./git.nix { inherit pkgs; };
   neovim = import ./neovim.nix { inherit pkgs; };
   starship = import ./starship.nix {
