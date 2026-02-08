@@ -31,11 +31,15 @@ let
   editorTools = with pkgs; [
     jq
     television
+    tree-sitter
     yazi
     yq-go
   ];
 
-  esTools = with pkgs; [ deno ];
+  esTools = with pkgs; [
+    bun
+    deno
+  ];
 
   gitTools = with pkgs; [
     difftastic
@@ -58,7 +62,7 @@ let
 
   nixTools = with pkgs; [
     fh
-    nixfmt-rfc-style
+    nixfmt
     nixfmt-tree
   ];
 

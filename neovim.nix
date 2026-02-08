@@ -8,7 +8,7 @@
     xclip
   ];
 
-  extraLuaConfig = ''
+  initLua = ''
     ${builtins.readFile ./nvim/options.lua}
   '';
 
@@ -27,6 +27,7 @@
     }
 
     # Treesitter
+    nvim-treesitter
     {
       plugin = (
         nvim-treesitter.withPlugins (p: [
@@ -35,6 +36,7 @@
           p.tree-sitter-objc
           p.tree-sitter-swift
           p.tree-sitter-bash
+          p.tree-sitter-zsh
           p.tree-sitter-rust
           p.tree-sitter-go
           p.tree-sitter-python
@@ -50,7 +52,6 @@
         ])
       );
       type = "lua";
-      config = "${builtins.readFile ./nvim/plugins/treesitter.lua}";
     }
 
     # NvimTree
@@ -67,6 +68,7 @@
     rustaceanvim
 
     # Telescope
+    plenary-nvim
     {
       plugin = telescope-nvim;
       type = "lua";
