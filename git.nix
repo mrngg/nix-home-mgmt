@@ -23,6 +23,8 @@
   };
 
   signing = {
+    format = "openpgp";
+    signByDefault = true;
     key = "A1F366E5288FDE94";
   };
 }
