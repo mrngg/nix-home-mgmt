@@ -38,7 +38,6 @@ let
 
   esTools = with pkgs; [
     bun
-    deno
   ];
 
   gitTools = with pkgs; [
