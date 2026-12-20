@@ -25,15 +25,15 @@ let
   ];
 
   darwinTools = with pkgs; [
-    apple-sdk_15
+    apple-sdk_27
   ];
 
   editorTools = with pkgs; [
     jq
+    yq-go
     television
     tree-sitter
     yazi
-    yq-go
   ];
 
   esTools = with pkgs; [
@@ -76,7 +76,6 @@ let
 
   securityTools = with pkgs; [
     age
-    cfssl
     openssl
     openssh
     gnupg

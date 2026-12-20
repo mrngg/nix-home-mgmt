@@ -29,4 +29,6 @@
     inherit lib;
     inherit pkgs;
   };
+
+  news.display = "silent";
 }
