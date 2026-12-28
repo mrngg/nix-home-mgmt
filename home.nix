@@ -22,7 +22,12 @@ in
     inherit username homeDirectory;
     stateVersion = "26.05";
     packages = import ./packages.nix { inherit lib pkgs; };
-    file = { };
+    file = lib.mkIf isDarwin {
+      # pinentry-mac can save the passphrase in the macOS Keychain
+      ".gnupg/gpg-agent.conf".text = ''
+        pinentry-program ${pkgs.pinentry_mac}/bin/pinentry-mac
+      '';
+    };
     sessionVariables = {
       EDITOR = "nvim";
     };
@@ -41,7 +46,7 @@ in
     gpu.enable = false;
   };
 
-  # On macOS, gpg-agent is not managed here
+  # On macOS, only gpg-agent.conf is managed (see home.file)
   services.gpg-agent = lib.mkIf isLinux {
     enable = true;
     pinentry.package = pkgs.pinentry-curses;
