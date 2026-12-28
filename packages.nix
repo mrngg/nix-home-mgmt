@@ -45,15 +45,12 @@ let
 
   httpTools = with pkgs; [
     curl
-    httpie
-    wget
   ];
 
   networkTools = with pkgs; [
     dig
     dnsmasq
     nmap
-    rustscan
   ];
 
   nixTools = with pkgs; [
