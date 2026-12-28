@@ -8,7 +8,7 @@
 }:
 
 let
-  inherit (pkgs.stdenv.hostPlatform) isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
 in
 {
   nixpkgs = {
@@ -45,6 +45,20 @@ in
   services.gpg-agent = lib.mkIf isLinux {
     enable = true;
     pinentry.package = pkgs.pinentry-curses;
+  };
+
+  # At login, load the SSH keys whose passphrases are in the macOS Keychain.
+  # Add a key once with: /usr/bin/ssh-add --apple-use-keychain <key>
+  # Only Apple's ssh-add has these options, not the one from Nixpkgs.
+  launchd.agents.ssh-add-keychain = lib.mkIf isDarwin {
+    enable = true;
+    config = {
+      ProgramArguments = [
+        "/usr/bin/ssh-add"
+        "--apple-load-keychain"
+      ];
+      RunAtLoad = true;
+    };
   };
 
   # Rebuild the zsh completion cache after a switch (see completionInit in zsh.nix)
