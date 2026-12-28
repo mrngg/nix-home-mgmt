@@ -1,7 +1,7 @@
-{ lib, pkgs }:
+{ pkgs }:
 
 let
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
 in
 {
   enable = true;
@@ -15,10 +15,6 @@ in
 
     core = {
       editor = "nvim";
-    }
-    // lib.optionalAttrs isLinux {
-      # Use the distribution's ssh instead of the one built into the Nix package (see packages.nix)
-      sshCommand = "ssh";
     };
     init.defaultBranch = "main";
 

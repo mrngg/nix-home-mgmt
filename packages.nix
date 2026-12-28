@@ -66,10 +66,9 @@ let
     [
       age
       openssl
+      openssh
+      gnupg
     ]
-    # Linux uses the distribution's ssh, which understands its own /etc/ssh/ssh_config
-    ++ lib.optionals isDarwin [ openssh ]
-    ++ [ gnupg ]
     # Linux gets its pinentry from services.gpg-agent in home.nix
     ++ lib.optionals isDarwin [ pinentry_mac ]
     ++ [

@@ -13,7 +13,7 @@ If the username is not `mrng` or the home directory is not the usual one, add an
 
 ## Prepare a Linux machine
 - In WSL, enable systemd.
-- Install the distribution's SSH client (`openssh-clients` on AlmaLinux); Git uses it.
+- On distributions based on Red Hat, put `IgnoreUnknown GSSAPIKexAlgorithms` at the top of `~/.ssh/config`. The SSH client from Nixpkgs may otherwise reject `/etc/ssh/ssh_config`.
 - Import the GPG secret key for Linux, and add its public key to GitHub. Commits fail without a key.
 - After the first switch, make zsh the login shell.
 - On servers, run `sudo loginctl enable-linger <username>`, so that the weekly garbage collection also runs while you are logged out.
