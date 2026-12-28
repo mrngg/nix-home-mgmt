@@ -9,5 +9,6 @@
     cat = "bat";
     nc = "ncat";
     pm = "podman";
+    yz = "yazi";
   };
 }
