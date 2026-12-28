@@ -4,6 +4,9 @@
   pkgs,
 }:
 
+let
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
+in
 {
   enable = true;
   autosuggestion.enable = true;
@@ -15,7 +18,7 @@
   dotDir = "${config.home.homeDirectory}/.config/zsh";
   initContent = lib.mkMerge [
     # 550 runs before completionInit
-    (lib.mkOrder 550 (builtins.readFile ./zsh/homebrew.sh))
+    (lib.mkIf isDarwin (lib.mkOrder 550 (builtins.readFile ./zsh/homebrew.sh)))
     (builtins.readFile ./zsh/init.sh)
   ];
   shellAliases = (import ./aliases.nix).shell;

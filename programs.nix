@@ -11,8 +11,8 @@
   };
 
   difftastic = import ./difftastic.nix { inherit pkgs; };
-  git = import ./git.nix { inherit pkgs; };
-  neovim = import ./neovim.nix { inherit pkgs; };
+  git = import ./git.nix { inherit lib pkgs; };
+  neovim = import ./neovim.nix { inherit lib pkgs; };
   starship = import ./starship.nix {
     inherit lib;
     inherit pkgs;

@@ -1,6 +1,8 @@
-{ pkgs }:
+{ lib, pkgs }:
 
 let
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
+
   basic = with pkgs; [
     coreutils
     findutils
@@ -59,15 +61,21 @@ let
     rustup
   ];
 
-  securityTools = with pkgs; [
-    age
-    openssl
-    openssh
-    gnupg
-    pinentry_mac
-    sops
-    vulnix
-  ];
+  securityTools =
+    with pkgs;
+    [
+      age
+      openssl
+    ]
+    # Linux uses the distribution's ssh, which understands its own /etc/ssh/ssh_config
+    ++ lib.optionals isDarwin [ openssh ]
+    ++ [ gnupg ]
+    # Linux gets its pinentry from services.gpg-agent in home.nix
+    ++ lib.optionals isDarwin [ pinentry_mac ]
+    ++ [
+      sops
+      vulnix
+    ];
 
   shells = with pkgs; [
     bash

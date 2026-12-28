@@ -1,4 +1,4 @@
-{ pkgs }:
+{ lib, pkgs }:
 
 {
   enable = true;
@@ -22,7 +22,10 @@
   initLua = ''
     ${builtins.readFile ./nvim/options.lua}
     ${builtins.readFile ./nvim/keymaps.lua}
-  '';
+  ''
+  + lib.optionalString pkgs.stdenv.hostPlatform.isLinux (
+    builtins.readFile ./nvim/clipboard-osc52.lua
+  );
 
   plugins = with pkgs.vimPlugins; [
     # Aesthetic

@@ -15,7 +15,17 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15 # Apple Silicon
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15 # Apple Silicon
+            config: default-aarch64-darwin
+          - runner: ubuntu-24.04
+            config: default-x86_64-linux
+          - runner: ubuntu-24.04-arm
+            config: default-aarch64-linux
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
@@ -23,6 +33,7 @@ jobs:
           persist-credentials: false
       - uses: cachix/install-nix-action@3dc140bfc76c49fbd4dd958429132e3746bcb086 # v31.11.5
       - name: Check formatting
+        if: matrix.config == 'default-x86_64-linux' # once is enough
         run: nix fmt -- --ci
       - name: Build configuration
-        run: nix build --no-link --print-build-logs '.#homeConfigurations.mrng.activationPackage'
+        run: nix build --no-link --print-build-logs '.#homeConfigurations.${{ matrix.config }}.activationPackage'

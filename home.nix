@@ -2,9 +2,14 @@
   config,
   lib,
   pkgs,
+  username,
+  homeDirectory,
   ...
 }:
 
+let
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
+in
 {
   nixpkgs = {
     config = {
@@ -13,10 +18,10 @@
   };
 
   home = {
-    username = "mrng";
-    homeDirectory = "/Users/mrng";
+    # Set in flake.nix
+    inherit username homeDirectory;
     stateVersion = "26.05";
-    packages = import ./packages.nix { inherit pkgs; };
+    packages = import ./packages.nix { inherit lib pkgs; };
     file = { };
     sessionVariables = {
       EDITOR = "nvim";
@@ -27,6 +32,19 @@
     inherit config;
     inherit lib;
     inherit pkgs;
+  };
+
+  # For distributions other than NixOS
+  targets.genericLinux = lib.mkIf isLinux {
+    enable = true;
+    # No graphical programs are installed
+    gpu.enable = false;
+  };
+
+  # On macOS, gpg-agent is not managed here
+  services.gpg-agent = lib.mkIf isLinux {
+    enable = true;
+    pinentry.package = pkgs.pinentry-curses;
   };
 
   # Rebuild the zsh completion cache after a switch (see completionInit in zsh.nix)
