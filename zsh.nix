@@ -1,4 +1,8 @@
-{ config, pkgs }:
+{
+  config,
+  lib,
+  pkgs,
+}:
 
 {
   enable = true;
@@ -9,7 +13,11 @@
   completionInit = "autoload -U compinit && compinit -C";
   history.extended = true;
   dotDir = "${config.home.homeDirectory}/.config/zsh";
-  initContent = (builtins.readFile ./zsh/init.sh);
+  initContent = lib.mkMerge [
+    # 550 runs before completionInit
+    (lib.mkOrder 550 (builtins.readFile ./zsh/homebrew.sh))
+    (builtins.readFile ./zsh/init.sh)
+  ];
   shellAliases = (import ./aliases.nix).shell;
   defaultKeymap = "emacs";
   history = {

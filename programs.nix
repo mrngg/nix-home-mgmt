@@ -22,6 +22,7 @@
   zellij = import ./zellij.nix { };
   zsh = import ./zsh.nix {
     inherit config;
+    inherit lib;
     inherit pkgs;
   };
 }
