@@ -33,7 +33,6 @@ let
     yq-go
     television
     tree-sitter
-    yazi
   ];
 
   esTools = with pkgs; [
@@ -41,7 +40,6 @@ let
   ];
 
   gitTools = with pkgs; [
-    difftastic
     git-crypt
   ];
 
@@ -56,7 +54,6 @@ let
     dnsmasq
     nmap
     rustscan
-    tshark
   ];
 
   nixTools = with pkgs; [
@@ -86,13 +83,12 @@ let
 
   shells = with pkgs; [
     bash
-    zsh
-    zellij
   ];
 
 in
 basic
 ++ basicHyped
+++ cTools
 ++ darwinTools
 ++ editorTools
 ++ esTools

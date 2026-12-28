@@ -35,19 +35,13 @@ require('catppuccin').setup({
   color_overrides = {},
   custom_highlights = {},
   integrations = {
-    cmp = true,
-    gitsigns = true,
     nvimtree = true,
     treesitter = true,
-    notify = false,
-    mini = {
-      enabled = true,
-      indentscope_color = '',
-    },
     -- For more plugins integrations please scroll down (https://github.com/catppuccin/nvim#integrations)
   },
 })
 
 -- setup must be called before loading
-vim.cmd.colorscheme 'catppuccin'
+-- NOTE: Neovim 0.12+ bundles its own 'catppuccin', so name the plugin's flavour explicitly
+vim.cmd.colorscheme 'catppuccin-mocha'
 

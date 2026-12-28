@@ -2,14 +2,18 @@
 
 {
   enable = true;
+  withRuby = false;
+  withPython3 = false;
 
   extraPackages = with pkgs; [
     lua-language-server
-    xclip
+    nixd
+    nixfmt
   ];
 
   initLua = ''
     ${builtins.readFile ./nvim/options.lua}
+    ${builtins.readFile ./nvim/keymaps.lua}
   '';
 
   plugins = with pkgs.vimPlugins; [
@@ -52,6 +56,14 @@
         ])
       );
       type = "lua";
+      config = "${builtins.readFile ./nvim/plugins/treesitter.lua}";
+    }
+
+    # LSP
+    {
+      plugin = nvim-lspconfig;
+      type = "lua";
+      config = "${builtins.readFile ./nvim/plugins/lsp.lua}";
     }
 
     # NvimTree

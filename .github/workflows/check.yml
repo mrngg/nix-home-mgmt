@@ -1,0 +1,20 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15 # Apple Silicon
+    steps:
+      - uses: actions/checkout@v5
+      - uses: cachix/install-nix-action@v31
+      - name: Check formatting
+        run: nix fmt -- --ci
+      - name: Build configuration
+        run: nix build --no-link --print-build-logs '.#homeConfigurations.mrng.activationPackage'

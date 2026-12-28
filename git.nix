@@ -2,7 +2,7 @@
 
 {
   enable = true;
-  package = pkgs.gitMinimal;
+  package = pkgs.git;
 
   settings = {
     user = {
@@ -15,11 +15,10 @@
     };
     init.defaultBranch = "main";
 
-    commit.gpgsign = "true";
     credential.helper = "osxkeychain";
     protocol.keybase.allow = "always";
 
-    pull.rebase = "false";
+    pull.rebase = false;
   };
 
   signing = {

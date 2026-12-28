@@ -4,6 +4,8 @@
   enable = true;
   autosuggestion.enable = true;
   enableCompletion = true;
+  # -C skips rechecking the cache; home.nix clears it on every switch
+  completionInit = "autoload -U compinit && compinit -C";
   history.extended = true;
   dotDir = "${config.home.homeDirectory}/.config/zsh";
   initContent = (builtins.readFile ./zsh/init.sh);

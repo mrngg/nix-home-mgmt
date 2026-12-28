@@ -9,7 +9,6 @@
   nixpkgs = {
     config = {
       allowUnfree = true;
-      allowUnfreePredicate = (_: true);
     };
   };
 
@@ -28,6 +27,19 @@
     inherit config;
     inherit lib;
     inherit pkgs;
+  };
+
+  # Rebuild the zsh completion cache after a switch (see completionInit in zsh.nix)
+  home.activation.clearZcompdump = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run rm -f "${config.programs.zsh.dotDir}/.zcompdump"
+  '';
+
+  # Permanently deletes generations older than 30 days.
+  # Remove this block on Determinate Nix, which collects garbage itself.
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
   };
 
   news.display = "silent";
