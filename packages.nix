@@ -36,6 +36,10 @@ let
     git-crypt
   ];
 
+  goTools = with pkgs; [
+    go
+  ];
+
   httpTools = with pkgs; [
     curl
   ];
@@ -76,6 +80,7 @@ basic
 ++ editorTools
 ++ esTools
 ++ gitTools
+++ goTools
 ++ httpTools
 ++ networkTools
 ++ pythonTools
