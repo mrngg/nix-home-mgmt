@@ -3,6 +3,7 @@
 {
   enable = true;
   autosuggestion.enable = true;
+  syntaxHighlighting.enable = true;
   enableCompletion = true;
   # -C skips rechecking the cache; home.nix clears it on every switch
   completionInit = "autoload -U compinit && compinit -C";
@@ -12,7 +13,8 @@
   shellAliases = (import ./aliases.nix).shell;
   defaultKeymap = "emacs";
   history = {
-    size = 10000;
+    size = 100000;
+    save = 100000;
     path = "${config.home.homeDirectory}/.zsh_history";
   };
   plugins = [ ];

@@ -17,6 +17,7 @@
     inherit lib;
     inherit pkgs;
   };
+  television = import ./television.nix { };
   yazi = import ./yazi.nix { };
   zellij = import ./zellij.nix { };
   zsh = import ./zsh.nix {

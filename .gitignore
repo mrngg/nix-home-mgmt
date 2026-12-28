@@ -1,0 +1,28 @@
+# Nix build outputs
+result
+result-*
+
+# direnv
+.direnv/
+
+# Home Manager backups (home-manager switch -b backup)
+*.backup
+
+# Editors
+*.swp
+*.swo
+*~
+.luarc.json
+.vscode/
+.idea/
+
+# macOS
+.DS_Store
+
+# Secrets, in case any end up here
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.netrc

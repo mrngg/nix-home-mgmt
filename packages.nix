@@ -24,14 +24,9 @@ let
     zig
   ];
 
-  darwinTools = with pkgs; [
-    apple-sdk_27
-  ];
-
   editorTools = with pkgs; [
     jq
     yq-go
-    television
     tree-sitter
   ];
 
@@ -86,7 +81,6 @@ in
 basic
 ++ basicHyped
 ++ cTools
-++ darwinTools
 ++ editorTools
 ++ esTools
 ++ gitTools

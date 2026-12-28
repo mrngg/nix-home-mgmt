@@ -25,6 +25,11 @@ vim.o.autoindent = true
 
 vim.o.listchars = 'eol:¬,tab:>␣,space:·,trail:~,extends:>,precedes:<'
 
+vim.o.ignorecase = true
+vim.o.smartcase = true
+
+vim.o.undofile = true
+
 vim.o.updatetime = 300
 
 vim.o.mouse = 'a'

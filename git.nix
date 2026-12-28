@@ -18,7 +18,11 @@
     credential.helper = "osxkeychain";
     protocol.keybase.allow = "always";
 
+    fetch.prune = true;
+    merge.conflictStyle = "zdiff3";
     pull.rebase = false;
+    push.autoSetupRemote = true;
+    rerere.enabled = true;
   };
 
   signing = {

@@ -22,4 +22,11 @@ vim.lsp.config('nixd', {
   },
 })
 
-vim.lsp.enable({ 'lua_ls', 'nixd' })
+vim.lsp.enable({
+  'bashls',
+  'gopls',
+  'lua_ls',
+  'nixd',
+  'pyright',
+  'ts_ls',
+})

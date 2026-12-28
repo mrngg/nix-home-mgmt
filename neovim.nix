@@ -6,9 +6,17 @@
   withPython3 = false;
 
   extraPackages = with pkgs; [
+    # Language servers, enabled in nvim/plugins/lsp.lua
+    bash-language-server
+    gopls
     lua-language-server
     nixd
+    pyright
+    typescript-language-server
+
+    # Used by the language servers
     nixfmt
+    shellcheck
   ];
 
   initLua = ''
