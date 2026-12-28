@@ -6,7 +6,6 @@ let
     findutils
     gawk
     gnutar
-    tree
     unzip
     xz
     zip
@@ -27,7 +26,6 @@ let
   editorTools = with pkgs; [
     jq
     yq-go
-    tree-sitter
   ];
 
   esTools = with pkgs; [
@@ -46,12 +44,6 @@ let
     dig
     dnsmasq
     nmap
-  ];
-
-  nixTools = with pkgs; [
-    fh
-    nixfmt
-    nixfmt-tree
   ];
 
   pythonTools = with pkgs; [
@@ -86,7 +78,6 @@ basic
 ++ gitTools
 ++ httpTools
 ++ networkTools
-++ nixTools
 ++ pythonTools
 ++ rustTools
 ++ securityTools
